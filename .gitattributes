@@ -1,0 +1,21 @@
+# Normalizar fines de línea a LF en el repositorio y en la copia de trabajo.
+* text=auto eol=lf
+
+# Archivos de texto del proyecto.
+*.md    text eol=lf
+*.json  text eol=lf
+*.csv   text eol=lf
+*.js    text eol=lf
+*.yml   text eol=lf
+*.yaml  text eol=lf
+.env*   text eol=lf
+.gitignore      text eol=lf
+.gitattributes  text eol=lf
+.gitkeep        text eol=lf
+
+# Binarios: sin conversión.
+*.png   binary
+*.jpg   binary
+*.jpeg  binary
+*.gif   binary
+*.pdf   binary
