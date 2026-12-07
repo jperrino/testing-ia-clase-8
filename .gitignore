@@ -1,0 +1,26 @@
+# --- Datos sensibles ---------------------------------------------------
+# Credenciales de Trello (usar .env.trello.example como plantilla).
+.env.trello
+# Configuración del ambiente (URL, tablero de Trello). Plantilla: .env.example
+.env
+# Configuración local de Claude Code (permisos del usuario).
+.claude/settings.local.json
+
+# --- Resultados de un ciclo de pruebas ---------------------------------
+# Documentación de entrada y decisiones de cada funcionalidad.
+entradas/*
+!entradas/.gitkeep
+# Exploración, charters, casos, ejecución, evidencias, bugs y reportes.
+salidas/*
+!salidas/.gitkeep
+# Datos de prueba generados.
+test-data/*
+!test-data/.gitkeep
+
+# --- Salida técnica de Playwright MCP ----------------------------------
+.playwright-mcp/
+
+# --- Sistema operativo y editor ----------------------------------------
+Thumbs.db
+desktop.ini
+.DS_Store

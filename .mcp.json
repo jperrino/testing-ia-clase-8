@@ -1,0 +1,21 @@
+{
+    "_comentario": "Configuración MCP para Claude Code (CLI y extensión de VS Code). VS Code/Copilot usa .vscode/mcp.json; mantener ambos sincronizados. JSON estricto: no admite comentarios // por eso se usa esta clave.",
+    "mcpServers": {
+        "playwright": {
+            "command": "npx",
+            "args": [
+                "@playwright/mcp@latest",
+                "--output-dir",
+                "salidas/playwright-mcp"
+            ]
+        },
+        "trello": {
+            "command": "npx",
+            "args": ["-y", "atlassian-trello-mcp"],
+            "env": {
+                "TRELLO_API_KEY": "${TRELLO_API_KEY}",
+                "TRELLO_TOKEN": "${TRELLO_TOKEN}"
+            }
+        }
+    }
+}

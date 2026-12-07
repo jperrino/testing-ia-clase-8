@@ -1,0 +1,34 @@
+{
+    // Configuración MCP para VS Code (GitHub Copilot Chat y soporte MCP nativo de VS Code).
+    // Claude Code NO lee este archivo: usa .mcp.json en la raíz del proyecto.
+    // Mantener ambos archivos sincronizados si se modifica alguno.
+    "servers": {
+        // Playwright MCP: permite al agente controlar un navegador real
+        // (navegar, completar formularios, hacer clic, capturar pantallas).
+        // Lo usa el agente test-runner para explorar y ejecutar los casos.
+        "playwright": {
+            // stdio: VS Code lanza el servidor como proceso local y se comunica por entrada/salida estándar.
+            "type": "stdio",
+            // Requiere Node.js instalado (npx viene incluido).
+            "command": "npx",
+            "args": [
+                // @latest descarga siempre la última versión.
+                // Para resultados reproducibles, fijar una versión (p. ej. @playwright/mcp@0.0.x).
+                "@playwright/mcp@latest",
+                // Carpeta de salida de Playwright MCP (snapshots, logs de consola, capturas sin ruta).
+                "--output-dir",
+                "${workspaceFolder}/salidas/playwright-mcp"
+            ]
+        },
+        // Trello MCP (paquete de la comunidad atlassian-trello-mcp): lo usa el agente
+        // bug-publisher para crear tarjetas con los defectos aprobados.
+        "trello": {
+            "type": "stdio",
+            "command": "npx",
+            "args": ["-y", "atlassian-trello-mcp"],
+            // Credenciales en archivo aparte (sensible, no se entrega):
+            // TRELLO_API_KEY y TRELLO_TOKEN.
+            "envFile": "${workspaceFolder}/.env.trello"
+        }
+    }
+}
